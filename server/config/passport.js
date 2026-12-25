@@ -22,7 +22,12 @@ async (accessToken, refreshToken, profile, done) => {
 
         if (user) {
             user.googleId = profile.id;
-            user.avatar = profile.photos[0].value || user.avatar;
+            if (profile.photos && profile.photos[0]?.value) {
+                user.avatar = profile.photos[0].value || user.avatar;
+            }
+            if (user.role === 'Job Seeker' && !user.userType) {
+                user.userType = 'Educated';
+            }
             await user.save();
             return done(null, user);
         }
@@ -33,7 +38,8 @@ async (accessToken, refreshToken, profile, done) => {
             name: profile.displayName,
             email: profile.emails[0].value,
             password: Date.now().toString() + Math.random().toString(), // Dummy password
-            avatar: profile.photos[0].value,
+            avatar: profile.photos?.[0]?.value,
+            userType: 'Educated',
             isVerified: true // Google emails are verified
         });
 
