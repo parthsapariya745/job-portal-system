@@ -364,25 +364,6 @@ const AppContent = () => {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/unauthorized"
-              element={
-                <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
-                  <div className="text-center p-10 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md">
-                    <h1 className="text-4xl font-black text-red-600 mb-3">403</h1>
-                    <p className="text-slate-600 dark:text-slate-300 font-semibold mb-6">
-                      You do not have permission to access this page.
-                    </p>
-                    <a
-                      href="/"
-                      className="px-6 py-3 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-xl"
-                    >
-                      Go Home
-                    </a>
-                  </div>
-                </div>
-              }
-            />
 
             <Route
               path="*"
