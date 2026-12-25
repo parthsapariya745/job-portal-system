@@ -1,5 +1,10 @@
 const winston = require('winston');
 
+const transports = [new winston.transports.Console()];
+if (!process.env.VERCEL) {
+  transports.push(new winston.transports.File({ filename: 'logs/error.log', level: 'error' }));
+}
+
 const logger = winston.createLogger({
   level: 'info',
 
@@ -8,10 +13,7 @@ const logger = winston.createLogger({
     winston.format.simple()
   ),
 
-  transports: [
-    new winston.transports.Console(), 
-    new winston.transports.File({ filename: 'logs/error.log', level: 'error' })
-  ]
+  transports
 });
 
 module.exports = logger;
