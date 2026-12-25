@@ -35,30 +35,30 @@ const {
 } = require("../controllers/supportRequestController");
 
 // ==================== ADMIN CATEGORY ROUTES ====================
-router.get("/categories", protect, authorize("admin"), getCategories);
-router.post("/category", protect, authorize("admin"), createCategory);
-router.get("/categories/:id", protect, authorize("admin"), getCategory);
-router.patch("/categories/:id", protect, authorize("admin"), updateCategory);
-router.delete("/categories/:id", protect, authorize("admin"), deleteCategory);
+router.get("/categories", protect, authorize("Admin", "Super Admin"), getCategories);
+router.post("/category", protect, authorize("Admin", "Super Admin"), createCategory);
+router.get("/categories/:id", protect, authorize("Admin", "Super Admin"), getCategory);
+router.patch("/categories/:id", protect, authorize("Admin", "Super Admin"), updateCategory);
+router.delete("/categories/:id", protect, authorize("Admin", "Super Admin"), deleteCategory);
 
 // ==================== ADMIN SERVICE ROUTES ====================
-router.get("/services", protect, authorize("admin"), getServices);
-router.post("/service", protect, authorize("admin"), createService);
-router.get("/services/:id", protect, authorize("admin"), getService);
-router.patch("/services/:id", protect, authorize("admin"), updateService);
-router.delete("/services/:id", protect, authorize("admin"), deleteService);
+router.get("/services", protect, authorize("Admin", "Super Admin"), getServices);
+router.post("/service", protect, authorize("Admin", "Super Admin"), createService);
+router.get("/services/:id", protect, authorize("Admin", "Super Admin"), getService);
+router.patch("/services/:id", protect, authorize("Admin", "Super Admin"), updateService);
+router.delete("/services/:id", protect, authorize("Admin", "Super Admin"), deleteService);
 
 // ==================== ADMIN ORGANIZATION ROUTES ====================
-router.get("/organizations", protect, authorize("admin"), getOrganizations);
-router.post("/organization", protect, authorize("admin"), createOrganization);
-router.get("/organizations/:id", protect, authorize("admin"), getOrganization);
-router.patch("/organizations/:id", protect, authorize("admin"), updateOrganization);
-router.delete("/organizations/:id", protect, authorize("admin"), deleteOrganization);
+router.get("/organizations", protect, authorize("Admin", "Super Admin"), getOrganizations);
+router.post("/organization", protect, authorize("Admin", "Super Admin"), createOrganization);
+router.get("/organizations/:id", protect, authorize("Admin", "Super Admin"), getOrganization);
+router.patch("/organizations/:id", protect, authorize("Admin", "Super Admin"), updateOrganization);
+router.delete("/organizations/:id", protect, authorize("Admin", "Super Admin"), deleteOrganization);
 
 // ==================== ADMIN REQUEST ROUTES ====================
-router.get("/requests", protect, authorize("admin"), getRequests);
-router.get("/requests/stats", protect, authorize("admin"), getRequestStats);
-router.get("/requests/:id", protect, authorize("admin"), getRequest);
-router.patch("/requests/:id/status", protect, authorize("admin"), updateRequestStatus);
+router.get("/requests", protect, authorize("Admin", "Super Admin"), getRequests);
+router.get("/requests/stats", protect, authorize("Admin", "Super Admin"), getRequestStats);
+router.get("/requests/:id", protect, authorize("Admin", "Super Admin"), getRequest);
+router.patch("/requests/:id/status", protect, authorize("Admin", "Super Admin"), updateRequestStatus);
 
 module.exports = router;

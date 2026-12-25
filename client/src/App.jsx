@@ -26,6 +26,8 @@ import Register from "./pages/Register";
 import JobSeekerRegister from "./pages/JobSeekerRegister";
 import CompanyRegister from "./pages/CompanyRegister";
 import GoogleCallback from "./pages/GoogleCallback";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 // Role-based pages
 import JobSeekerDashboard from "./pages/jobseeker/JobSeekerDashboard";
@@ -145,7 +147,9 @@ const AppContent = () => {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  {user?.role === "Job Seeker" ? (
+                  {user?.role === "Admin" || user?.role === "Super Admin" ? (
+                    <Navigate to="/admin/dashboard" replace />
+                  ) : user?.role === "Job Seeker" ? (
                     <JobSeekerDashboard />
                   ) : user?.role === "Company" ? (
                     <CompanyDashboard />
@@ -346,6 +350,40 @@ const AppContent = () => {
             />
 
             {/* Catch all route */}
+            {/* Admin Routes */}
+            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute
+                  allowedRoles={["Admin", "Super Admin"]}
+                  redirectTo="/admin/login"
+                >
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/unauthorized"
+              element={
+                <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
+                  <div className="text-center p-10 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md">
+                    <h1 className="text-4xl font-black text-red-600 mb-3">403</h1>
+                    <p className="text-slate-600 dark:text-slate-300 font-semibold mb-6">
+                      You do not have permission to access this page.
+                    </p>
+                    <a
+                      href="/"
+                      className="px-6 py-3 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-xl"
+                    >
+                      Go Home
+                    </a>
+                  </div>
+                </div>
+              }
+            />
+
             <Route
               path="*"
               element={

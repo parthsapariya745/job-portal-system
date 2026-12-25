@@ -9,6 +9,14 @@ const getStats = catchAsync(async (req, res) => {
     });
 });
 
+const getCompanies = catchAsync(async (req, res) => {
+    const companies = await AdminService.getAllCompanies();
+    res.status(200).json({
+        status: 'success',
+        data: { companies }
+    });
+});
+
 const approveCompany = catchAsync(async (req, res) => {
     const company = await AdminService.approveCompany(req.params.id);
     res.status(200).json({
@@ -25,8 +33,27 @@ const rejectCompany = catchAsync(async (req, res) => {
     });
 });
 
+const getUsers = catchAsync(async (req, res) => {
+    const users = await AdminService.getAllUsers();
+    res.status(200).json({
+        status: 'success',
+        data: { users }
+    });
+});
+
+const toggleVerifyUser = catchAsync(async (req, res) => {
+    const user = await AdminService.verifyUser(req.params.id);
+    res.status(200).json({
+        status: 'success',
+        data: { user }
+    });
+});
+
 module.exports = {
     getStats,
+    getCompanies,
     approveCompany,
-    rejectCompany
+    rejectCompany,
+    getUsers,
+    toggleVerifyUser
 };
