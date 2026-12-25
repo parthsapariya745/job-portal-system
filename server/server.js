@@ -17,11 +17,18 @@ require("./config/passport");
 
 const app = express();
 
+// Trust Vercel / reverse proxy headers (required for HTTPS cookies & OAuth callbacks)
+app.set("trust proxy", 1);
+
 // Security & core middleware
 app.use(helmet());
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  "http://localhost:5173",
+].filter(Boolean);
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
@@ -62,9 +69,11 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
 // Export the app for Vercel serverless deployment
 module.exports = app;

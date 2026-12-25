@@ -21,7 +21,7 @@ const register = async (req, res, next) => {
     const cookieOptions = {
       httpOnly: true,
       expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),
       sameSite: "lax",
     };
     res.cookie("refreshToken", refreshToken, cookieOptions);
@@ -48,7 +48,7 @@ const login = async (req, res, next) => {
     const cookieOptions = {
       httpOnly: true,
       expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),
       sameSite: "lax",
     };
     res.cookie("refreshToken", refreshToken, cookieOptions);
@@ -102,7 +102,7 @@ const logout = async (req, res, next) => {
 
     res.clearCookie("refreshToken", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),
       sameSite: "lax",
     });
 
@@ -221,7 +221,7 @@ const verifyOTP = async (req, res, next) => {
     const cookieOptions = {
       httpOnly: true,
       expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),
       sameSite: "lax",
     };
     res.cookie("refreshToken", refreshToken, cookieOptions);
@@ -248,14 +248,15 @@ const googleLogin = async (req, res, next) => {
     const cookieOptions = {
       httpOnly: true,
       expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),
       sameSite: "lax",
     };
     res.cookie("refreshToken", refreshToken, cookieOptions);
 
     // Redirect to frontend
+    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/$/, "");
     res.redirect(
-      `http://localhost:5173/auth/google/callback?token=${accessToken}`,
+      `${clientUrl}/auth/google/callback?token=${accessToken}`,
     );
   } catch (error) {
     next(error);
